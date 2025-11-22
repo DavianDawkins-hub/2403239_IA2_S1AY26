@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact — KD Photography</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header container">
+        <a class="brand" href="index.html">K&amp;D</a>
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About Us</a>
+            <a href="cart.html">Cart</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>Contact Us</h1>
+        <p>If you have questions, comments, or want to book a session, use the form
+            below.</p>
+        <form id="contact-form">
+            <label for="c-name">Full name</label>
+            <input id="c-name" name="cname" type="text" required>
+            <label for="c-email">Email</label>
+            <input id="c-email" name="cemail" type="email" required>
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" name="cmsg" rows="4" required></textarea>
+            <div class="form-actions">
+                <button type="submit" class="btn">Send Message</button>
+                <button type="reset" class="btn ghost">Clear</button>
+            </div>
+        </form>
+        <p class="muted" id="contact-msg"></p>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

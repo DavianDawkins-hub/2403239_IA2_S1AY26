@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Account — KD Photography</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .account-box {
+      max-width: 700px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    .account-title {
+      font-size: 1.8rem;
+      margin-bottom: .5rem;
+    }
+    .acc-section { margin-top: 1.5rem; }
+    .invoice-item {
+      padding: .7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">KD Photography</a>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+
+        <a href="login.html" id="nav-login" class="cta">Login</a>
+        <a href="register.html" id="nav-register">Register</a>
+
+        <a href="account.html" id="nav-account" style="display:none;">My Account</a>
+        <a href="#" id="logout-btn" style="display:none;">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="account-box">
+      <h2 class="account-title">My Account</h2>
+      <p class="muted">Welcome back, <strong id="acc-username"></strong>!</p>
+
+      <!-- PROFILE SECTION -->
+      <div class="acc-section">
+        <h3>Profile Information</h3>
+        <p><strong>Full Name:</strong> <span id="acc-fullname"></span></p>
+        <p><strong>Email:</strong> <span id="acc-email"></span></p>
+      </div>
+
+      <!-- ORDER HISTORY -->
+      <div class="acc-section">
+        <h3>Order History</h3>
+        <div id="acc-orders">
+          <p class="muted">No past invoices found.</p>
+        </div>
+      </div>
+
+      <div class="acc-section">
+        <button class="btn" id="logout2">Logout</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

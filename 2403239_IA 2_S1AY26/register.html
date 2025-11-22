@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Register — KD Photography</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-page container">
+        <h1>Register</h1>
+        <form id="register-form">
+            <label for="fullname">Full name</label>
+            <input id="fullname" name="fullname" type="text" required>
+
+            <label for="dob">Date of birth</label>
+            <input id="dob" name="dob" type="date">
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="username-r">Username</label>
+            <input id="username-r" name="username" type="text" required>
+
+            <label for="password-r">Password</label>
+            <input id="password-r" name="password" type="password" required>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">Register</button>
+                <button type="reset" class="btn ghost">Clear</button>
+            </div>
+        </form>
+        <div id="reg-msg" class="muted"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

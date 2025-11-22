@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login — KD Photography</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-page container">
+        <h1>Login</h1>
+        <form id="login-form">
+            <label for="username">Username or Email</label>
+            <input id="username" name="username" type="text" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">Login</button>
+                <a href="register.html" class="btn ghost">Register</a>
+            </div>
+        </form>
+        <div id="login-msg" class="muted"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

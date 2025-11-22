@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KD Photography — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">KD Photography</a>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+        <a href="login.html" class="cta">Login</a>
+        <a href="account.html" id="nav-account" style="display:none;">My Account</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- CLEAN MINIMAL HERO -->
+  <section class="hero" style="padding:6rem 0; text-align:center;">
+    <div class="container">
+      <h1 style="font-size:2.3rem; font-weight:700; letter-spacing:-1px; margin-bottom:.5rem;">
+        Capture Life. Capture Beauty.
+      </h1>
+
+      <p style="color:var(--muted); font-size:1.1rem; margin-bottom:1.8rem;">
+        Premium photography services and high-quality prints.
+      </p>
+
+      <p>
+        <a href="products.html" class="btn">Shop Products</a>
+        <a href="contact.html" class="btn ghost">Book a Session</a>
+      </p>
+    </div>
+  </section>
+
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="container section" style="text-align:center;">
+    <h2 style="font-size:1.6rem; margin-bottom:1rem;">Featured Products</h2>
+    <p class="muted" style="margin-bottom:1.5rem;">
+      Hand-picked items from our latest work.
+    </p>
+
+    <div id="featured" class="grid"></div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer container" style="text-align:center; padding:2rem 0;">
+    <p>© <span id="year"></span> KD Photography. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

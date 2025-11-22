@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invoice — KD Photography</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PDF + QR Code Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    .invoice-box {
+      max-width: 850px;
+      margin: 2rem auto;
+      background: #111;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .inv-logo {
+      width: 180px;
+      margin-bottom: 1rem;
+    }
+
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #qrcode {
+      width: 110px;
+      height: 110px;
+    }
+
+    .invoice-table {
+      width: 100%;
+      margin-top: 1.5rem;
+      border-collapse: collapse;
+    }
+
+    .invoice-table th,
+    .invoice-table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .right {
+      text-align: right;
+    }
+
+    .invoice-actions {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="invoice-box">
+    
+    <div class="invoice-header">
+      <!-- LOGO -->
+      <img src="assets/logo.png" class="inv-logo" alt="KD Photography Logo">
+
+      <!-- QR CODE -->
+      <div id="qrcode"></div>
+    </div>
+
+    <h2 style="margin-top:1rem;">Invoice</h2>
+
+    <p><strong>Invoice #:</strong> <span id="inv-number"></span></p>
+    <p><strong>Date:</strong> <span id="inv-date"></span></p>
+
+    <h3 style="margin-top:2rem;">Billing Details</h3>
+    <p><strong>Name:</strong> <span id="inv-name"></span></p>
+    <p><strong>Address:</strong> <span id="inv-address"></span></p>
+
+    <h3 style="margin-top:2rem;">Order Summary</h3>
+    <table class="invoice-table" id="inv-items"></table>
+
+    <h2 class="right" style="margin-top:1rem;">
+      Total: $<span id="inv-total"></span>
+    </h2>
+
+    <div class="invoice-actions">
+      <button class="btn" onclick="window.print()">Print Invoice</button>
+      <button class="btn ghost" id="downloadPDF">Download PDF</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    // Load invoice data
+    const data = JSON.parse(localStorage.getItem("kd_invoice") || "{}");
+
+    document.getElementById("inv-number").textContent = data.number;
+    document.getElementById("inv-date").textContent = data.date;
+    document.getElementById("inv-name").textContent = data.name;
+    document.getElementById("inv-address").textContent = data.address;
+    document.getElementById("inv-total").textContent = data.total;
+
+    // Build table
+    const table = document.getElementById("inv-items");
+    table.innerHTML = `
+      <tr>
+        <th>Item</th>
+        <th class="right">Qty</th>
+        <th class="right">Price</th>
+        <th class="right">Subtotal</th>
+      </tr>
+    `;
+
+    data.items.forEach(i => {
+      table.innerHTML += `
+        <tr>
+          <td>${i.title}</td>
+          <td class="right">${i.qty}</td>
+          <td class="right">$${i.price.toFixed(2)}</td>
+          <td class="right">$${(i.qty * i.price).toFixed(2)}</td>
+        </tr>
+      `;
+    });
+
+    // ==========================
+    // QR CODE GENERATION
+    // ==========================
+    new QRCode(document.getElementById("qrcode"), {
+      text: `Invoice: ${data.number}\nTotal: $${data.total}`,
+      width: 110,
+      height: 110,
+      colorDark: "#ffffff",
+      colorLight: "#111111",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    // ==========================
+    // PDF DOWNLOAD
+    // ==========================
+    document.getElementById("downloadPDF").addEventListener("click", async () => {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF("p", "pt", "letter");
+
+      await pdf.html(document.querySelector(".invoice-box"), {
+        callback: function (doc) {
+          doc.save(`invoice-${data.number}.pdf`);
+        },
+        margin: [20, 20, 20, 20]
+      });
+    });
+  </script>
+
+</body>
+</html>
